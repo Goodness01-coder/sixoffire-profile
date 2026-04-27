@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SixOfFire Lobby</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    background: black;
+    color: white;
+    overflow: hidden;
+}
+
+/* LOADING SCREEN */
+#loading {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: black;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    animation: fadeOut 3s forwards;
+    animation-delay: 2s;
+}
+
+@keyframes fadeOut {
+    to {opacity: 0; visibility: hidden;}
+}
+
+.loader {
+    border: 4px solid #222;
+    border-top: 4px solid #22c55e;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    100% {transform: rotate(360deg);}
+}
+
+/* LOBBY */
+.lobby {
+    display: none;
+    padding: 20px;
+    text-align: center;
+    animation: show 1s forwards;
+    animation-delay: 2.5s;
+}
+
+@keyframes show {
+    to {display: block;}
+}
+
+/* HEADER */
+.header {
+    font-size: 24px;
+    margin-top: 20px;
+}
+
+.status {
+    color: #22c55e;
+    animation: blink 1.5s infinite;
+}
+
+@keyframes blink {
+    50% {opacity: 0.3;}
+}
+
+/* MENU */
+.menu button {
+    display: block;
+    width: 220px;
+    margin: 10px auto;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    background: #111;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.menu button:hover {
+    background: #22c55e;
+    color: black;
+}
+
+/* PANELS */
+.panel {
+    display: none;
+    margin-top: 20px;
+}
+
+.card {
+    background: #111;
+    padding: 15px;
+    border-radius: 10px;
+    width: 300px;
+    margin: auto;
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOADING -->
+<div id="loading">
+    <div class="loader"></div>
+    <p>Loading Lobby...</p>
+</div>
+
+<!-- LOBBY -->
+<div class="lobby">
+
+    <div class="header">
+        ⚡ SixOfFire LOBBY ⚡
+        <div class="status">🟢 ONLINE</div>
+    </div>
+
+    <div class="menu">
+        <button onclick="show('profile')">🎮 My Profile</button>
+        <button onclick="show('friends')">➕ Add Friend</button>
+    </div>
+
+    <!-- PROFILE -->
+    <div id="profile" class="panel">
+        <div class="card">
+            <h3>SixOfFire</h3>
+            <p>ID: 123456789</p>
+            <p>Rank: Diamond</p>
+            <p>K/D: 2.5</p>
+            <p>Wins: 120</p>
+        </div>
+    </div>
+
+    <!-- FRIENDS -->
+    <div id="friends" class="panel">
+        <div class="card">
+            <p>Send your ID to connect 👇</p>
+            <input id="userInput" placeholder="Enter ID or Phone">
+            <br><br>
+            <button onclick="send()">Submit</button>
+        </div>
+    </div>
+
+</div>
+
+<script>
+function show(id){
+    document.querySelectorAll(".panel").forEach(p => p.style.display = "none");
+    document.getElementById(id).style.display = "block";
+}
+
+function send(){
+    let data = document.getElementById("userInput").value;
+    if(!data){
+        alert("Enter your ID!");
+        return;
+    }
+    alert("Request sent ⚡ I will add you later!");
+    document.getElementById("userInput").value = "";
+}
+</script>
+
+</body>
+</html>
